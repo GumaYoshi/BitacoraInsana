@@ -1,10 +1,19 @@
-# Bitácora
+<h1 align="center">
+  <img src="logo.png" width="92" alt="Logo de BitacoraInsana"><br>
+  BitacoraInsana
+</h1>
 
-Widget de escritorio en español para organizar incidencias, desarrollos nuevos, fixes y tareas personales. Funciona en Windows de 64 bits con .NET Framework 4.8 o posterior.
+Widget de escritorio en español para organizar incidencias, desarrollos nuevos, fixes y tareas personales.
+
+<p align="center">
+  <img src="captura.png" width="440" alt="BitacoraInsana con cuatro tareas de ejemplo, filtros y estados de avance">
+</p>
 
 ## Descargar y abrir
 
-1. Descarga `Bitacora.exe` desde [Releases](../../releases/latest).
+Funciona en Windows de 64 bits con .NET Framework 4.8 o posterior.
+
+1. Descarga [BitacoraInsana.exe](../../releases/latest/download/BitacoraInsana.exe).
 2. Guarda el archivo en una carpeta de tu equipo y haz doble clic. No requiere instalación.
 
 ## Organizar tus tareas
@@ -19,7 +28,7 @@ La aplicación recuerda la posición y el tamaño. Guarda las tareas en `%LOCALA
 
 ## Iniciar con Windows (opcional)
 
-1. Crea un acceso directo a `Bitacora.exe`.
+1. Crea un acceso directo a `BitacoraInsana.exe`.
 2. Pulsa **Win+R**, escribe `shell:startup` y pulsa **Enter**.
 3. Copia el acceso directo en la carpeta que se abre. Para desactivar el inicio automático, quita ese acceso directo.
 
@@ -31,4 +40,4 @@ El widget usa C#, WPF y XAML. Desde la raíz del repositorio, ejecuta en PowerSh
 .\build.ps1
 ```
 
-El script usa el compilador de .NET Framework instalado en Windows y genera `dist\Bitacora.exe`.
+El script usa el compilador de .NET Framework instalado en Windows y genera `dist\BitacoraInsana.exe`.
