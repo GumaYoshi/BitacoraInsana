@@ -1,0 +1,252 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Bitácora" Width="430" Height="590" MinWidth="390" MinHeight="365"
+        WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
+        AllowsTransparency="True" Background="Transparent" Foreground="#202A40" FontFamily="Segoe UI" FontSize="13"
+        UseLayoutRounding="True">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/>
+  </shell:WindowChrome.WindowChrome>
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#596780"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="8,4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Surface" Property="Background" Value="#E4E8F2"/>
+                <Setter Property="Foreground" Value="#27324B"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Surface" Property="Opacity" Value=".7"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Width" Value="31"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="8,0"/>
+      <Setter Property="Foreground" Value="#202A40"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="#45526A"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                            ClickMode="Press" Cursor="Hand">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}" CornerRadius="7">
+                      <Path Stroke="#68778C" StrokeThickness="1.3" Data="M 0,0 L 4,4 L 8,0"
+                            VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,9,0"/>
+                    </Border>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <TextBlock Text="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}}"
+                    TextTrimming="CharacterEllipsis" IsHitTestVisible="False" VerticalAlignment="Center" Margin="10,0,23,0"/>
+              <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True">
+                <Border Background="White" BorderThickness="1" BorderBrush="#D8DFEC" CornerRadius="6"
+                        MinWidth="{TemplateBinding ActualWidth}" MaxHeight="230" Padding="3">
+                  <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto">
+                    <ItemsPresenter/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#E7EBF7"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Padding" Value="10,7"/>
+      <Setter Property="Foreground" Value="#344057"/>
+    </Style>
+  </Window.Resources>
+  <Border Background="#DBF4F6FA" BorderBrush="#D4DAE6" BorderThickness="1">
+    <DockPanel>
+      <Border x:Name="Header" DockPanel.Dock="Top" Background="Transparent" Padding="16,9,9,7">
+        <DockPanel>
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+            <Button x:Name="Pin" Style="{StaticResource Icon}" Content="&#xE718;"/>
+            <Button x:Name="Minimize" Style="{StaticResource Icon}" Content="&#xE921;" ToolTip="Minimizar"/>
+            <Button x:Name="Exit" Style="{StaticResource Icon}" Content="&#xE8BB;" ToolTip="Cerrar"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <Border Background="#6355CF" CornerRadius="8" Height="28" Width="28">
+              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE73A;" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="Bitácora" FontWeight="SemiBold" FontSize="19" Margin="10,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <StackPanel DockPanel.Dock="Top" Margin="15,5,15,10">
+        <Border Background="White" CornerRadius="11" BorderBrush="#DDE2EB" BorderThickness="1" Padding="5">
+          <DockPanel>
+            <Button x:Name="Add" DockPanel.Dock="Right" Background="#6355CF" Foreground="White" FontWeight="SemiBold"
+                    Padding="13,8" ToolTip="Agregar en Recibido (Enter)" Content="+ Agregar">
+              <Button.Style>
+                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="Button">
+                        <Border x:Name="Action" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Action" Property="Background" Value="#5142BE"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </Button.Style>
+            </Button>
+            <Button x:Name="Details" DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE70F;"
+                    ToolTip="Agregar con descripción y estado" Margin="0,0,5,0"/>
+            <ComboBox x:Name="Category" DockPanel.Dock="Right" Width="132" Background="#F0F2F8" ToolTip="Categoría"/>
+            <Grid>
+              <TextBox x:Name="Quick" MaxLength="240" ToolTip="Nueva tarea (Ctrl+N)"/>
+              <TextBlock Text="Nueva tarea…" IsHitTestVisible="False" VerticalAlignment="Center" Margin="8,0" Foreground="#768196">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding Text, ElementName=Quick}" Value="">
+                        <Setter Property="Visibility" Value="Visible"/>
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <Grid Margin="0,12,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="132"/>
+            <ColumnDefinition Width="112"/>
+          </Grid.ColumnDefinitions>
+          <Border Background="White" CornerRadius="7" Margin="0,0,7,0">
+            <DockPanel>
+              <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="#708098"/>
+              <Grid>
+                <TextBox x:Name="Search" ToolTip="Buscar en título y descripción (Ctrl+F)"/>
+                <TextBlock Text="Buscar" VerticalAlignment="Center" Margin="8,0" Foreground="#768196" IsHitTestVisible="False">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Setter Property="Visibility" Value="Collapsed"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding Text, ElementName=Search}" Value="">
+                          <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </Grid>
+            </DockPanel>
+          </Border>
+          <ComboBox Grid.Column="1" x:Name="FilterCategory" Margin="0,0,7,0" ToolTip="Filtrar por categoría"/>
+          <ComboBox Grid.Column="2" x:Name="FilterState" ToolTip="Filtrar por estado"/>
+        </Grid>
+        <DockPanel Margin="3,7,0,0">
+          <Button DockPanel.Dock="Right" x:Name="States" Content="+ Estado" Foreground="#5848C0" FontSize="12" ToolTip="Crear un estado personalizado"/>
+          <CheckBox x:Name="Hide" VerticalAlignment="Center" FontSize="12" Foreground="#596780" Content="Ocultar finalizadas"/>
+        </DockPanel>
+      </StackPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="18,5,15,10" Height="30">
+        <Button x:Name="Undo" DockPanel.Dock="Right" Content="Deshacer eliminación" Foreground="#5848C0" FontSize="12"/>
+        <TextBlock x:Name="Count" VerticalAlignment="Center" Foreground="#637188" FontSize="12"/>
+      </DockPanel>
+      <Grid>
+        <ListBox x:Name="Tasks" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.Template>
+            <ControlTemplate TargetType="ListBox">
+              <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+                <ItemsPresenter/>
+              </ScrollViewer>
+            </ControlTemplate>
+          </ListBox.Template>
+          <ListBox.ItemContainerStyle>
+            <Style TargetType="ListBoxItem">
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListBoxItem">
+                    <ContentPresenter Margin="15,0,15,8"/>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Background="White" CornerRadius="10" Padding="13,10,9,10" BorderBrush="#E2E6EE" BorderThickness="1">
+                <StackPanel>
+                  <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Icon}" Tag="delete" Content="&#xE74D;" ToolTip="Eliminar"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Icon}" Tag="edit" Content="&#xE70F;" ToolTip="Editar"/>
+                    <TextBlock Text="{Binding Title}" Foreground="#202A40" TextWrapping="Wrap" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  </DockPanel>
+                  <TextBlock Text="{Binding Description}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="36" ToolTip="{Binding Description}"
+                             Foreground="#66728A" FontSize="12" Margin="0,2,8,4">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Description}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                  <DockPanel Margin="0,6,2,0">
+                    <ComboBox DockPanel.Dock="Right" ItemsSource="{DynamicResource StatesList}" SelectedItem="{Binding Status,Mode=OneWay}"
+                              Foreground="{Binding StatusColor}" FontWeight="SemiBold" Background="#F1F3F8" Height="28"
+                              MinWidth="106" MaxWidth="158" ToolTip="Cambiar estado"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                      <Ellipse Fill="{Binding Accent}" Width="8" Height="8"/>
+                      <TextBlock Text="{Binding Category}" Foreground="{Binding Accent}" FontSize="12" Margin="7,0,0,0"/>
+                    </StackPanel>
+                  </DockPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="Empty" Foreground="#6C7891" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+      </Grid>
+    </DockPanel>
+  </Border>
+</Window>
