@@ -1,0 +1,9 @@
+dist/
+bin/
+obj/
+.vs/
+*.user
+*.exe
+*.pdb
+tareas.xml*
+ventana.txt*
