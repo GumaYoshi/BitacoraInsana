@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Xml.Serialization;
 
@@ -116,6 +117,12 @@ namespace Bitacora
             store = new Store(folder);
             data = store.Read();
             window = View("Board");
+            using (var stream = typeof(Board).Assembly.GetManifestResourceStream("Logo"))
+            {
+                var logo = BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+                window.Icon = logo;
+                Find<Image>("Logo").Source = logo;
+            }
             new Placement(window, folder);
             title = Find<TextBox>("Quick");
             search = Find<TextBox>("Search");
@@ -210,7 +217,7 @@ namespace Bitacora
                 UpdateStates();
                 Refresh();
                 MessageBox.Show(window, "No se pudo guardar el cambio.\n" + error.Message,
-                    "Bitácora", MessageBoxButton.OK, MessageBoxImage.Error);
+                    "BitacoraInsana", MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
         }
@@ -378,7 +385,7 @@ namespace Bitacora
             {
                 if (!first)
                 {
-                    MessageBox.Show("Bitácora ya está abierta. Puedes volver a ella desde la barra de tareas.", "Bitácora");
+                    MessageBox.Show("BitacoraInsana ya está abierta. Puedes volver a ella desde la barra de tareas.", "BitacoraInsana");
                     return;
                 }
                 try
@@ -389,7 +396,7 @@ namespace Bitacora
                 }
                 catch (Exception error)
                 {
-                    MessageBox.Show("No se pudo abrir Bitácora.\n" + error.Message, "Bitácora");
+                    MessageBox.Show("No se pudo abrir BitacoraInsana.\n" + error.Message, "BitacoraInsana");
                 }
             }
         }

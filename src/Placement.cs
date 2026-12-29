@@ -94,8 +94,8 @@ namespace Bitacora
                 else File.Move(temporary, file);
                 saved = bounds;
             }
-            catch (IOException) { window.Title = "Bitácora · No se pudo guardar la posición"; }
-            catch (UnauthorizedAccessException) { window.Title = "Bitácora · No se pudo guardar la posición"; }
+            catch (IOException) { window.Title = "BitacoraInsana · No se pudo guardar la posición"; }
+            catch (UnauthorizedAccessException) { window.Title = "BitacoraInsana · No se pudo guardar la posición"; }
         }
     }
 }

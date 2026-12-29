@@ -1,7 +1,7 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
-        Title="Bitácora" Width="430" Height="590" MinWidth="390" MinHeight="365"
+        Title="BitacoraInsana" Width="430" Height="590" MinWidth="390" MinHeight="365"
         WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
         AllowsTransparency="True" Background="Transparent" Foreground="#202A40" FontFamily="Segoe UI" FontSize="13"
         UseLayoutRounding="True">
@@ -101,10 +101,8 @@
             <Button x:Name="Exit" Style="{StaticResource Icon}" Content="&#xE8BB;" ToolTip="Cerrar"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal">
-            <Border Background="#6355CF" CornerRadius="8" Height="28" Width="28">
-              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE73A;" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <TextBlock Text="Bitácora" FontWeight="SemiBold" FontSize="19" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            <Image x:Name="Logo" Width="32" Height="34" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Text="BitacoraInsana" FontWeight="SemiBold" FontSize="19" Margin="9,0,0,0" VerticalAlignment="Center"/>
           </StackPanel>
         </DockPanel>
       </Border>
